@@ -86,7 +86,8 @@ What you must trust:
   - whole-pipeline sanity runs (`src/pipeline_sanity.py`): (6,4), which has no solution, is UNSAT in all
     40 e-classes, and (4,2), which has one, is SAT in all 6;
   - a mutation test (`src/mutation_test2.py`): random supports with numerical solutions must be accepted,
-    including the critical fibre situation. 15 such supports at (4,2) were all accepted;
+    including the critical fibre situation. The original run accepted 15 such supports at (4,2), 4 of
+    them critical; a re-run with the default seed found only 3, none critical (see the reproduction check);
   - an independent adversarial review that found no hole (`docs/review_sonnet.md`);
 - **drat-trim**, the DRAT checker, and for the 29 classes, **lrat-check**.
 
@@ -144,13 +145,13 @@ commit. For an (8,6) class it then does the following:
 
 Everything goes to `work/`, and the proof files are deleted at the end.
 
-Quick encoder checks, each taking seconds:
+Encoder checks (seconds each, except the mutation test):
 
 ```sh
 python3 src/emaps.py            # class counts 1, 2, 6, 13, 40 (brute force, n <= 6) and 291 for n = 8
 python3 src/soundness_test.py   # corpus witnesses satisfy every constraint family
 python3 src/pipeline_sanity.py  # (4,2): 6/6 SAT; (6,4): 40/40 UNSAT
-python3 src/mutation_test2.py 4 2   # numerically realised random supports are all accepted (minutes)
+python3 src/mutation_test2.py 4 2   # numerically realised random supports are all accepted (slow: tens of minutes)
 ```
 
 To redo all 291 classes, run `python3 src/run_certs.py <workers> 0,1,...,290` and then
@@ -168,8 +169,10 @@ Re-run from this repository with pysat 1.9.dev25 and drat-trim at commit `2e3b2d
 |---|---|
 | (6,4) | CNF byte-identical to `sanity/n6_4.cnf.gz` (sha256 `c78c4df3…`). Fresh DRAT: drat-trim VERIFIED. LRAT: lrat-check VERIFIED. The committed LRAT also re-checks. |
 | encoder tests | `emaps.py` OK; `soundness_test.py` all True; `pipeline_sanity.py` (4,2) 6/6 SAT and (6,4) 40/40 UNSAT |
-| (8,6) class 290 | _pending_ |
-| (8,6) class 0 | _pending_ |
+| (8,6) class 290 | UNSAT. Vars, clauses, tops and CNF sha256 (`ea0289a0…`) match. DRAT (`0d660512…`) and LRAT (`c9392959…`) are byte-identical to the committed hashes. drat-trim VERIFIED, lrat-check VERIFIED, 414 s. |
+| (8,6) class 0 | UNSAT. CNF sha256 (`8a74ed15…`) and DRAT sha256 (`daabe9d2…`) match. drat-trim VERIFIED, 633 s. |
+| (8,6) class 10 | _pending_ (via `./reproduce.sh 10` in a fresh clone) |
+| mutation test | `mutation_test2.py 4 2` (default seed): 3 realised supports in 4000 trials, all accepted, none critical. The original log reports 15 realised and 4 critical (seed not recorded), so that count was not reproduced. No rejection was seen in either run. |
 
 ## Open directions
 

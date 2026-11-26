@@ -171,7 +171,7 @@ Re-run from this repository with pysat 1.9.dev25 and drat-trim at commit `2e3b2d
 | encoder tests | `emaps.py` OK; `soundness_test.py` all True; `pipeline_sanity.py` (4,2) 6/6 SAT and (6,4) 40/40 UNSAT |
 | (8,6) class 290 | UNSAT. Vars, clauses, tops and CNF sha256 (`ea0289a0…`) match. DRAT (`0d660512…`) and LRAT (`c9392959…`) are byte-identical to the committed hashes. drat-trim VERIFIED, lrat-check VERIFIED, 414 s. |
 | (8,6) class 0 | UNSAT. CNF sha256 (`8a74ed15…`) and DRAT sha256 (`daabe9d2…`) match. drat-trim VERIFIED, 633 s. |
-| (8,6) class 10 | _pending_ (via `./reproduce.sh 10` in a fresh clone) |
+| (8,6) class 10 | Run as `./reproduce.sh 10` in a fresh clone, which also built the tools. UNSAT. Vars, clauses, tops and CNF sha256 (`b65d6a8c…`) match, and the DRAT is byte-identical. drat-trim VERIFIED, lrat-check VERIFIED, 731 s. |
 | mutation test | `mutation_test2.py 4 2` (default seed): 3 realised supports in 4000 trials, all accepted, none critical. The original log reports 15 realised and 4 critical (seed not recorded), so that count was not reproduced. No rejection was seen in either run. |
 
 ## Open directions

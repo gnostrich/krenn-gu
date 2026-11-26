@@ -1,0 +1,7 @@
+FILE /home/user/unify/formal/pre/FormalConjectures__Paper__MonochromaticQuantumGraph.lean errors=0
+INFO KrennGu63.lean:127: '_private.0.KrennGuCheck.eqSystem6_no_solution_ge3_of_h63' depends on axioms: [propext, Classical.choice, Quot.sound]
+INFO KrennGu63.lean:128: '_private.0.KrennGuCheck.eqSystem6_no_solution_d3_real_of_h63' depends on axioms: [propext,  Classical.choice,  Quot.sound]
+INFO KrennGu63.lean:129: '_private.0.KrennGuCheck.eqSystem6_no_solution_ge3_real_of_h63' depends on axioms: [propext,  Classical.choice,  Quot.sound]
+INFO KrennGu63.lean:130: '_private.0.KrennGuCheck.no_solution_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+INFO KrennGu63.lean:131: '_private.0.KrennGuCheck.real_to_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+FILE /home/user/krenn/lean/KrennGu63.lean errors=0

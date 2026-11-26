@@ -1,0 +1,11 @@
+cnf: p cnf 586972 2851379  sha256 ea0289a0da75faf79666ad49419e89166ae5663e4e1e8299e6f80b2384ffb447
+s UNSATISFIABLE
+kissat seconds: 522.854648228
+drat: 2302102 lines, 99875836 bytes, sha256 4948c356f600417c3afc161198b95b0d568654e86122011b67304465a8afb582
+c 156181 of 2851379 clauses in core                            
+c 28761 of 821291 lemmas in core using 8019282 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+s VERIFIED
+c verification time: 448.784 seconds
+lrat: 47642 lines, 82182926 bytes, sha256 5e27299c62394ac7d3cc2eb360cf2bfcf241bc428111fcc1fa93aa769bdbbe3d
+c VERIFIED
